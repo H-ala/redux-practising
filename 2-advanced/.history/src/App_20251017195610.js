@@ -1,0 +1,37 @@
+import Cart from "./components/Cart/Cart";
+import Layout from "./components/Layout/Layout";
+import Products from "./components/Shop/Products";
+
+import { useEffect } from "react";
+
+import { useSelector } from "react-redux";
+
+function App() {
+  const showCart = useSelector((state) => state.ui.cartIsVisible);
+  const cart = useSelector((state) => state.cart);
+
+  useEffect(() => {
+    async function sendCartData(){
+      const response = await fetch("https://fir-test-f3173-default-rtdb.firebaseio.com/cart.json", {
+      method: "PUT",
+      body: JSON.stringify(cart),
+    });
+
+    if (!response.ok){
+      throw New Error() 
+    }
+
+    const resData = await response.json()
+    }
+    
+  }, [cart]);
+
+  return (
+    <Layout>
+      {showCart && <Cart />}
+      <Products />
+    </Layout>
+  );
+}
+
+export default App;
